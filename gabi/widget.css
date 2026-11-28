@@ -1,0 +1,51 @@
+:host {
+  --gabi-navy:#0a1b2f; --gabi-light:#eef4fa; --gabi-gold:#f0c77c; --gabi-white:#fff;
+  all: initial; position:fixed; z-index:29; inset:auto 18px var(--gabi-bottom, 18px) auto;
+  font: 15px/1.45 Arial,system-ui,sans-serif; color:var(--gabi-navy);
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+button,input { font:inherit; }
+button { cursor:pointer; }
+button:disabled { opacity:.64; cursor:wait; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid #3678ae; outline-offset:2px; }
+.panel { width:min(384px,calc(100vw - 30px)); height:min(600px,calc(100dvh - var(--gabi-bottom,18px) - 14px)); display:flex; flex-direction:column; overflow:hidden; border:1px solid #829ab1; border-radius:19px; background:#f5f8fc; box-shadow:0 16px 55px #05112055; }
+.launch { display:flex; align-items:center; gap:9px; padding:5px 13px 5px 5px; border:1px solid #e7bc72; border-radius:999px; background:#0b2239; color:#fff; box-shadow:0 8px 24px #08132342; }
+.launch-mark { position:relative; display:block; }
+.launch-mark::after { content:""; position:absolute; right:1px; bottom:0; width:11px; height:11px; border:2px solid #142c43; border-radius:50%; background:#77db9d; }
+.avatar { width:44px; height:44px; border:1px solid #d2a963; border-radius:50%; object-fit:cover; vertical-align:middle; }
+.panel-head { display:flex; align-items:center; gap:10px; padding:11px 12px; background:linear-gradient(120deg,#0a1b2f,#183b5e); color:#fff; border-bottom:1px solid #d8ae66; }
+.panel-head .avatar { width:41px; height:41px; }
+.identity { flex:1; }
+.identity strong { display:block; font-size:1.14rem; }
+.identity small { color:#d5e2ef; }
+.icon-button { display:grid; width:34px; height:34px; place-items:center; border:1px solid #b7d0e84f; border-radius:8px; background:transparent; color:inherit; }
+.icon-button svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.log { display:flex; flex:1 1 auto; flex-direction:column; gap:9px; min-height:62px; overflow:auto; padding:13px; }
+.message { max-width:91%; width:fit-content; padding:10px 12px; border-radius:12px 12px 12px 4px; border:1px solid #d8e4ef; background:#fff; white-space:pre-line; overflow-wrap:anywhere; }
+.message.visitor { align-self:flex-end; border-color:#bbcde1; border-radius:12px 12px 4px 12px; background:#e6eff9; }
+.message a { display:block; width:fit-content; margin-top:5px; color:#184c79; text-underline-offset:2px; }
+.suggestions { display:flex; flex-wrap:wrap; gap:6px; padding:0 12px 9px; max-height:min(108px,16dvh); overflow:auto; align-content:start; flex:0 0 auto; }
+.suggestions button { padding:6px 9px; border:1px solid #bdcee0; border-radius:14px; background:#fff; color:#153f62; text-align:left; font-size:.83rem; }
+.privacy { margin:0; padding:9px 12px; border-top:1px solid #e1d1b5; background:#fbf3e5; font-size:.79rem; }
+.privacy label { display:block; margin-top:5px; font-weight:700; }
+.privacy a { color:#234e74; }
+.panel-status { padding:0 12px; margin:0; color:#4c5c70; font-size:.79rem; }
+.compose { display:flex; padding:8px 12px; gap:7px; }
+input:not([type=checkbox]) { min-width:0; width:100%; padding:7px 9px; border:1px solid #b6cadd; border-radius:7px; color:#0a2034; background:#fff; }
+.primary { border-color:#c99a50; background:linear-gradient(#f7d793,#e9b85c); color:#102438; }
+.toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; padding:0 10px 8px; gap:3px 7px; }
+.toolbar button,.toolbar a,.return-form button { padding:3px 4px; border:0; background:transparent; color:#234c71; font-size:.77rem; text-decoration:underline; text-underline-offset:2px; }
+.return-form { max-height:65%; overflow:auto; padding:8px 12px; background:#e8f0f8; border-top:1px solid #c8d8e9; }
+.return-form label { display:block; margin-bottom:5px; font-size:.8rem; }
+.return-form p { margin:0 0 5px; font-size:.8rem; }
+.return-form .confirm { font-weight:700; }
+.honey { position:absolute; left:-10000px; }
+@media(max-width:480px) {
+  :host { right:11px; }
+  .panel { width:min(384px,calc(100vw - 22px)); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .launch { transition:background 130ms, box-shadow 130ms; }
+  .launch:hover { background:#183b5e; box-shadow:0 8px 28px #08132360; }
+}

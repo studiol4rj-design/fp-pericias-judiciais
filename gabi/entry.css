@@ -1,0 +1,66 @@
+.gabi-entry {
+  padding: clamp(1rem, 2.4vw, 2rem) 0;
+  background: #f3f6fa;
+}
+.gabi-entry-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.85rem, 2vw, 1.4rem);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid #ae8b52;
+  border-radius: 16px;
+  background: linear-gradient(112deg, #0a1b2f, #153656);
+  color: #fff;
+}
+.gabi-entry-avatar {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border: 1px solid #e4bc76;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.gabi-entry-copy h2 {
+  margin: 0 0 .35rem;
+  color: #fff;
+  font-size: clamp(1.15rem, 2vw, 1.52rem);
+  line-height: 1.2;
+}
+.gabi-entry-copy p {
+  margin: 0;
+  color: #e1ebf6;
+  line-height: 1.45;
+}
+.gabi-entry-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .55rem 1rem;
+  border: 1px solid #f6d79e;
+  border-radius: 9px;
+  background: linear-gradient(#f8daa0, #eab85f);
+  color: #0a1b2f;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+.gabi-entry-button:hover {
+  background: #ffe4af;
+  color: #0a1b2f;
+}
+.gabi-entry-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+@media (max-width: 740px) {
+  .gabi-entry-card { grid-template-columns: auto minmax(0, 1fr); }
+  .gabi-entry-button { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 480px) {
+  .gabi-entry-card { align-items: start; }
+  .gabi-entry-avatar { width: 48px; height: 48px; }
+  .gabi-entry-button { grid-column: 1 / -1; justify-self: stretch; }
+}

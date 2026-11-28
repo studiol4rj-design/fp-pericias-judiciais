@@ -20,6 +20,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"FP Perícias Judiciais","alternateName":"Fernando Pires","founder":{"@type":"Person","name":"Fernando Alves Pires Neto"},"url":"https://fppericiasjudiciais.com.br/","logo":"https://fppericiasjudiciais.com.br/assets/images/logo-fp.svg","areaServed":"Brasil","telephone":"+55 21 92020-0117","email":"fppericiasjudiciais@gmail.com","knowsAbout":["Computação Forense","Perícia em WhatsApp","Documentoscopia","Grafoscopia","Assinaturas Digitais","Tecnologia da Informação","Assistência Técnica Judicial"]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quando contratar um assistente técnico?","acceptedAnswer":{"@type":"Answer","text":"Antes da perícia, durante a produção da prova ou após a entrega do laudo, especialmente para quesitos, acompanhamento e análise crítica."}},{"@type":"Question","name":"Quais documentos enviar?","acceptedAnswer":{"@type":"Answer","text":"Decisão, petições relevantes, documentos questionados, laudos existentes, prints, arquivos digitais, contratos, logs ou registros relacionados."}},{"@type":"Question","name":"O site armazena documentos?","acceptedAnswer":{"@type":"Answer","text":"Não. O formulário apenas organiza a mensagem para envio pelo WhatsApp."}}]}</script>
     <link rel="stylesheet" href="assets/css/hero-preview.css">
+    <link rel="stylesheet" href="/gabi/entry.css">
   </head>
   <body class="home-page">
     <header class="site-header">
@@ -69,6 +70,18 @@
               </div>
             </dl>
           </aside>
+        </div>
+      </section>
+      <section class="gabi-entry" aria-labelledby="gabi-entry-title">
+        <div class="container">
+          <div class="gabi-entry-card">
+            <img class="gabi-entry-avatar" src="/gabi/avatar.webp" width="64" height="64" alt="" loading="lazy">
+            <div class="gabi-entry-copy">
+              <h2 id="gabi-entry-title">Tem alguma dúvida? Necessita de esclarecimentos?</h2>
+              <p>Gabi, nossa Secretária Virtual Inteligente, pode orientar você sobre perícias e serviços da FP.</p>
+            </div>
+            <a class="gabi-entry-button" href="/contato.html" data-gabi-open>Converse com a Gabi</a>
+          </div>
         </div>
       </section>
       <section class="section compact-section tribunals-section">
@@ -133,5 +146,6 @@
         </div>
       </div>
     </footer>
+    <script src="/gabi/widget.js" data-gabi-api="https://fp-gabi-publica.fp-pericias-judiciais.workers.dev/gabi/api/" defer></script>
   </body>
 </html>
