@@ -243,13 +243,15 @@ def hub(articles, release, cover_png):
     highlights = ''.join(card(articles[key],release,True) for key in FEATURED)
     cards = ''.join(card(item,release) for item in articles.values())
     content = f'''
-<section class="kc-hero"><div class="container kc-hero-inner">
-<div><p class="kc-kicker">Ciência, Tecnologia e Perícia Judicial</p>
-<h1>Central de<br> Conhecimento</h1>
+<section class="page-hero page-hero-artigos kc-hub-hero" aria-labelledby="kc-title">
+<div class="container page-hero-inner">
+<span class="eyebrow">Ciência, Tecnologia e Perícia Judicial</span>
+<h1 id="kc-title">Central de Conhecimento</h1>
 <p>Guias e experimentos para entender como evidências digitais e documentais são examinadas em perícias judiciais.</p>
-<div class="kc-actions"><a class="kc-button" href="#acervo">Explorar artigos</a><a href="{LAB}">Laboratório de Conhecimento</a></div></div>
-<div class="kc-hero-art" aria-hidden="true"><span class="kc-orbit"></span><span class="kc-orbit kc-orbit-inner"></span>
-<div class="kc-hero-motif"><img src="{IMG}quadrantes.svg" width="600" height="285" alt="" fetchpriority="high"><img src="{IMG}hash.svg" width="600" height="285" alt=""></div></div>
+<div class="kc-actions">
+<a class="btn btn-primary" href="#acervo">Explorar artigos</a>
+<a class="btn btn-secondary" href="{LAB}">Laboratório de Conhecimento</a>
+</div>
 </div></section>
 <section class="container kc-section" id="destaques"><div class="kc-section-title"><h2>Em destaque</h2></div><div class="kc-grid">{highlights}</div></section>
 <section class="kc-collection" id="acervo"><div class="container kc-section"><div class="kc-section-title"><h2>Explore o acervo</h2>

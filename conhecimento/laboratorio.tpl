@@ -1,7 +1,7 @@
-<section class="kc-article-top"><div class="container">
+<section class="page-hero kc-lab-hero" aria-labelledby="kc-lab-title"><div class="container page-hero-inner">
 @BREAD@
-<p class="kc-kicker">Central de Conhecimento</p>
-<h1>Laboratório de Conhecimento</h1>
+<span class="eyebrow">Central de Conhecimento</span>
+<h1 id="kc-lab-title">Laboratório de Conhecimento</h1>
 <p>Demonstrações educacionais de Computação Forense e evidências digitais.</p>
 </div></section>
 <div class="container kc-lab">
