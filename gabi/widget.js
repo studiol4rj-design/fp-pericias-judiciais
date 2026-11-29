@@ -132,7 +132,7 @@
     accessible.textContent=(role==='visitor'?'Você: ':'Gabi: ')+text;
     item.append(accessible);
     if (typeof link==='string' && /^\/(?!\/)[\w./#-]*$/.test(link)) {
-      const a=document.createElement('a'); a.href=link; a.textContent=link==='/contato.html'?'Falar com o perito':'Saiba mais no site'; item.append(a);
+      const a=document.createElement('a'); a.href=link; if(link==="/contato.html") a.addEventListener("click",()=>window.fpAnalyticsEvent?.("gabi_contact_referral")); a.textContent=link==='/contato.html'?'Falar com o perito':'Saiba mais no site'; item.append(a);
     }
     for (const source of sources) {
       if (!/^https:\/\/(?:www\.planalto\.gov\.br|atos\.cnj\.jus\.br|www\.cnj\.jus\.br|doi\.org)\//.test(source.url)) continue;
@@ -207,7 +207,7 @@
       throw Error('Leia e confirme o aviso de privacidade para começar.');
     }
     const info=await api('start',{accepted:true,version:config.privacy.version});
-    save(info.token); render();
+    save(info.token); window.fpAnalyticsEvent?.("gabi_chat_start"); render();
   }
   function send(text) {
     if(!text.trim() || closed) return;
@@ -253,7 +253,7 @@
       await initialize(); await ensureSession();
       const values=Object.fromEntries(new FormData(returns));
       await api('callback',{...values,wantsContact:values.wantsContact==='on'});
-      returns.reset(); returns.hidden=true; requested=true; status.textContent='Pedido de retorno registrado.'; render(); field.focus();
+      window.fpAnalyticsEvent?.("gabi_callback_request"); returns.reset(); returns.hidden=true; requested=true; status.textContent='Pedido de retorno registrado.'; render(); field.focus();
     },'Registrando pedido.');
   };
   $('.end').onclick=()=>action(async()=>{

@@ -18,6 +18,7 @@ BASE = 'https://fppericiasjudiciais.com.br'
 IMG = '/assets/images/conhecimento/'
 CSS = '/assets/css/conhecimento.css'
 AUTHOR = 'Fernando Alves Pires Neto'
+AUTHOR_ID = BASE + '/sobre.html#fernando-alves-pires-neto'
 REVIEW = '2026-11-29'
 HUB = '/artigos.html'
 LAB = '/artigos/laboratorio.html'
@@ -35,7 +36,8 @@ OLD = {
 SERVICE = {
     'metadados-documentos-digitais': ('/computacao-forense/', 'Computação Forense e Perícia Digital'),
     'assistente-tecnico-judicial': ('/assistencia-tecnica-pericial/', 'Assistência Técnica Pericial'),
-    'computacao-forense-prova-judicial': ('/pericia-em-tecnologia-da-informacao/', 'Perito Judicial em Tecnologia da Informação'),
+    'computacao-forense-prova-judicial': ('/computacao-forense/', 'Computação Forense e Perícia Digital'),
+    'logs-trilhas-auditoria': ('/pericia-em-tecnologia-da-informacao/', 'Perícia em Tecnologia da Informação'),
     'assinatura-digital-eletronica': ('/assinaturas-digitais/', 'Perícia em Assinaturas Digitais'),
     'ccb-digital-contestada': ('/contratos-bancarios-ccb/', 'Perícia em Contratos Bancários'),
     'assinatura-contestada-grafotecnia': ('/grafoscopia/', 'Grafoscopia e exame de autoria gráfica'),
@@ -194,7 +196,8 @@ def article(entry, articles, release, cover_png):
     pub = OLD.get(key,release)
     image = IMG+entry['cover']+('.png' if cover_png else '.svg')
     schema = {'@context':'https://schema.org','@type':'TechArticle','headline':title,'description':summary,
-              'author':{'@type':'Person','name':AUTHOR,'url':BASE+'/sobre.html'},
+              'author':{'@type':'Person','@id':AUTHOR_ID,'name':AUTHOR,'url':BASE+'/sobre.html'},
+              'citation':[href for _,href in entry['refs']],
               'publisher':{'@type':'Organization','name':'FP Perícias Judiciais','logo':{'@type':'ImageObject','url':BASE+'/assets/images/logo-fp.svg'}},
               'dateModified':release or REVIEW,'mainEntityOfPage':BASE+url,'image':BASE+image,
               'inLanguage':'pt-BR','proficiencyLevel':entry['level'],'timeRequired':f'PT{entry["minutes"]}M'}

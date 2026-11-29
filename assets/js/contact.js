@@ -47,6 +47,7 @@ if (contactForm) {
       "Resumo do caso:",
       formData.get("message")
     ].filter(Boolean);
+    window.fpAnalyticsEvent?.("contact_form_submit");
     window.open(`https://wa.me/${contactForm.dataset.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
   });
 }
