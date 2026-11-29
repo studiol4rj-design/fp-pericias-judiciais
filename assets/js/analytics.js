@@ -10,6 +10,18 @@
     "click_whatsapp", "click_email", "gabi_chat_start", "gabi_contact_referral",
     "gabi_callback_request", "contact_form_submit"
   ]);
+  // Public values from the subject select in contato.html; no free-text queries.
+  const contactAreas = new Set([
+    "Computação Forense",
+    "Perícia em WhatsApp",
+    "Grafoscopia",
+    "Documentoscopia",
+    "Assinaturas Digitais e Eletrônicas",
+    "Perícia em Tecnologia da Informação",
+    "Assistência Técnica Pericial",
+    "Parecer Técnico Pericial",
+    "Não sei informar"
+]);
   const canonical = document.querySelector('link[rel="canonical"]')?.href;
   const referrer = document.referrer;
   const channel = typeof BroadcastChannel === "function" ? new BroadcastChannel(key) : null;
@@ -44,9 +56,23 @@
     return storageChoice() === value;
   }
 
+  function allowedInternalUrl(value) {
+    try {
+      const url = new URL(value);
+      if (url.origin !== origin || url.username || url.password || value.includes("#")) return false;
+      if (!value.includes("?")) return true;
+      if (url.pathname !== "/contato.html" || !/^\?area=[^&]+$/.test(url.search)) return false;
+      const parameters = [...url.searchParams];
+      return parameters.length === 1 && parameters[0][0] === "area" && contactAreas.has(parameters[0][1]);
+    } catch {
+      return false;
+    }
+  }
+
   function allowedPage() {
     if (location.origin !== origin || !canonical || !canonical.startsWith(origin + "/")) return false;
-    if (/[?#]/.test(location.href) || /[?#]/.test(referrer) || /[?#]/.test(canonical)) return false;
+    if (!allowedInternalUrl(location.href) || /[?#]/.test(canonical)) return false;
+    if (/[?#]/.test(referrer) && !allowedInternalUrl(referrer)) return false;
     const canonicalPath = new URL(canonical).pathname;
     return location.pathname === canonicalPath || location.pathname.replace(/\/index\.html$/, "/") === canonicalPath;
   }
