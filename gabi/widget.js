@@ -74,8 +74,11 @@
   const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   function articleCatalog() {
     if (!knowledge) {
-      knowledge = fetch('/gabi/artigos.json', {signal:AbortSignal.timeout(4_000)})
-        .then(response => response.ok ? response.json() : [])
+      knowledge = fetch('/gabi/artigos.json', {signal:AbortSignal.timeout(12_000)})
+        .then(response => {
+          if (!response.ok) throw Error('Catálogo indisponível.');
+          return response.json();
+        })
         .then(data => Array.isArray(data) ? data : [])
         .catch(() => { knowledge = undefined; return []; });
     }
@@ -152,6 +155,7 @@
   }
   async function initialize() {
     if(initialized) return;
+    void articleCatalog();
     config=await api('config');
     privacyBlock.querySelector('span').textContent=config.privacy.text;
     for(const query of config.suggestions) {
