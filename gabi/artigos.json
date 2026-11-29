@@ -52,7 +52,13 @@
       "icp",
       "pades",
       "ocsp",
-      "carimbo"
+      "carimbo",
+      "contrato digital",
+      "contrato eletrônico",
+      "prestação de serviço",
+      "prestação de serviços",
+      "contrato de serviços",
+      "termo de aceite"
     ]
   },
   {
@@ -107,6 +113,19 @@
       "otp",
       "kyc",
       "aceite"
+    ],
+    "requiresAny": [
+      "ccb",
+      "banco",
+      "bancos",
+      "bancária",
+      "bancário",
+      "bancárias",
+      "bancários",
+      "empréstimo",
+      "consignado",
+      "consignada",
+      "cédula de crédito bancário"
     ]
   },
   {

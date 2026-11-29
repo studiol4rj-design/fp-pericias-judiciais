@@ -89,6 +89,7 @@
     const words = ' ' + normalize(query).replace(/[^a-z0-9-]+/g,' ').trim() + ' ';
     const results = (await articleCatalog()).flatMap(entry => {
       if (typeof entry.title !== 'string' || !/^\/artigos\/[a-z0-9-]+\.html$/.test(entry.url) || !Array.isArray(entry.keywords)) return [];
+      if (Array.isArray(entry.requiresAny) && !entry.requiresAny.some(term => words.includes(' ' + normalize(term) + ' '))) return [];
       const relevance = entry.keywords.reduce((points,key) => {
         const term = normalize(key);
         return points + (words.includes(' ' + term + ' ') ? (term.includes(' ') ? 3 : 1) : 0);
@@ -217,7 +218,7 @@
       const answer=await api('message',{text});
       if(!answer.blocked) add(text,'visitor');
       const item = add(answer.text,'assistant',answer.link,answer.sources);
-      if (!answer.blocked) void recommend(text,item);
+      if (!answer.blocked && !answer.outOfScope) void recommend(text,item);
       if(!answer.blocked || answer.offer) field.value='';
       if(answer.openReturn&&!requested) showReturnForm();
       render();
