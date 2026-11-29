@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logs e trilhas de auditoria: como correlacionar registros | FP Perícias Judiciais</title>
+<meta name="description" content="Um log registra eventos observados por um componente. A trilha de auditoria relaciona registros suficientes para reconstituir, com limites explícitos, uma operação ou mudança de estado.">
+<meta name="theme-color" content="#102a43">
+
+<link rel="canonical" href="https://fppericiasjudiciais.com.br/artigos/logs-trilhas-auditoria.html">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/conhecimento.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Logs e trilhas de auditoria: como correlacionar registros">
+<meta property="og:description" content="Um log registra eventos observados por um componente. A trilha de auditoria relaciona registros suficientes para reconstituir, com limites explícitos, uma operação ou mudança de estado.">
+<meta property="og:url" content="https://fppericiasjudiciais.com.br/artigos/logs-trilhas-auditoria.html">
+<meta property="og:image" content="https://fppericiasjudiciais.com.br/assets/images/conhecimento/logs.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fppericiasjudiciais.com.br/assets/images/conhecimento/logs.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Logs e trilhas de auditoria: como correlacionar registros", "description": "Um log registra eventos observados por um componente. A trilha de auditoria relaciona registros suficientes para reconstituir, com limites explícitos, uma operação ou mudança de estado.", "author": {"@type": "Person", "name": "Fernando Alves Pires Neto", "url": "https://fppericiasjudiciais.com.br/sobre.html"}, "publisher": {"@type": "Organization", "name": "FP Perícias Judiciais", "logo": {"@type": "ImageObject", "url": "https://fppericiasjudiciais.com.br/assets/images/logo-fp.svg"}}, "dateModified": "2026-11-29", "mainEntityOfPage": "https://fppericiasjudiciais.com.br/artigos/logs-trilhas-auditoria.html", "image": "https://fppericiasjudiciais.com.br/assets/images/conhecimento/logs.png", "inLanguage": "pt-BR", "proficiencyLevel": "Avançado", "timeRequired": "PT4M", "datePublished": "2026-11-29"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fppericiasjudiciais.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Central de Conhecimento", "item": "https://fppericiasjudiciais.com.br/artigos.html"}, {"@type": "ListItem", "position": 3, "name": "Logs e trilhas de auditoria: como correlacionar registros", "item": "https://fppericiasjudiciais.com.br/artigos/logs-trilhas-auditoria.html"}]}</script>
+
+</head>
+<body class="kc">
+<a class="kc-skip" href="#conteudo">Ir ao conteúdo</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/index.html" aria-label="FP Perícias Judiciais">
+          <span class="brand-mark">
+            <img src="/assets/images/logo-fp.svg" alt="" aria-hidden="true">
+          </span>
+          <span class="brand-copy">
+            <strong><span>FP</span> Perícias Judiciais</strong>
+            <small>Fernando Pires · Perito Judicial</small>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Navegação principal">
+          <a href="/index.html">Home</a>
+          <a href="/sobre.html">Sobre</a>
+          <a href="/especialidades.html">Especialidades</a>
+          <a href="/tecnologia-e-inovacao/">Tecnologia e Inovação</a> <a href="/artigos.html" aria-current="location">Central de Conhecimento</a>
+          <a href="/contato.html">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+<main id="conteudo">
+
+<section class="kc-article-top">
+<div class="container"><nav class="kc-breadcrumb" aria-label="Trilha de navegação"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/artigos.html">Central de Conhecimento</a><span aria-hidden="true">/</span><span aria-current="page">Logs e trilhas de auditoria: como correlacionar registros</span></nav>
+<a class="kc-kicker" href="/artigos.html?tema=logs-e-trilhas">Logs e trilhas</a>
+<h1>Logs e trilhas de auditoria: como correlacionar registros</h1><p>Um log registra eventos observados por um componente. A trilha de auditoria relaciona registros suficientes para reconstituir, com limites explícitos, uma operação ou mudança de estado.</p>
+<div class="kc-byline"><a href="/sobre.html">Fernando Alves Pires Neto</a><span>Avançado · 4 min</span><span>Publicado em <time datetime="2026-11-29">29/11/2026</time> · Revisão técnica em <time datetime="2026-11-29">29/11/2026</time></span></div>
+</div></section>
+<div class="container kc-reading">
+<aside class="kc-toc"><nav aria-label="Neste artigo"><strong>Neste artigo</strong><ol><li><a href="#objetivos-de-aprendizagem">Objetivos de aprendizagem</a></li><li><a href="#como-se-formam-os-registros">Como se formam os registros</a></li><li><a href="#enderecamento-intermediacao-e-localizacao">Endereçamento, intermediação e localização</a></li><li><a href="#exemplo-de-correlacao-cronologica">Exemplo de correlação cronológica</a></li><li><a href="#aplicacao-judicial-e-limitacoes">Aplicação judicial e limitações</a></li><li><a href="#equivocos-comuns">Equívocos comuns</a></li><li><a href="#sintese">Síntese</a></li><li><a href="#referencias">Referências</a></li><li><a href="#relacionados">Artigos relacionados</a></li></ol></nav></aside>
+<article class="kc-prose">
+<h2 id="objetivos-de-aprendizagem">Objetivos de aprendizagem</h2>
+<p>Interpretar identificadores e horários de fontes distintas, avaliar IP e geolocalização e documentar condições de retenção e integridade.</p>
+<h2 id="como-se-formam-os-registros">Como se formam os registros</h2>
+<p>Logs de acesso documentam requisições e respostas. Os de aplicação registram eventos do fluxo de negócio. Autenticação registra fatores, tentativas e resultados. Segurança pode registrar controles de acesso, bloqueios e alterações de privilégios. Identificadores de sessão, transação, requisição e dispositivo têm escopos distintos. Documente quem emite cada identificador, sua duração, a possibilidade de reutilização e se a relação entre identificadores é persistida.</p>
+<p>Um User-Agent declarado pode sugerir navegador e plataforma, mas pode ser genérico ou modificado. Identificadores de dispositivo podem ser criados pelo aplicativo, redefinidos ou compartilhados. Um cabeçalho que declara IP original só é confiável nos limites da cadeia de proxies configurada e documentada.</p>
+<h2 id="enderecamento-intermediacao-e-localizacao">Endereçamento, intermediação e localização</h2>
+<p>IPv4 tem 32 bits e IPv6 tem 128. Faixas privadas IPv4 e endereços IPv6 de escopo local podem se repetir em redes. NAT traduz endereços e, em muitos casos, portas. CGNAT pode colocar diversos assinantes sob o mesmo IPv4 público. Para correlacionar, podem ser necessários endereço público, porta de origem, protocolo, instante preciso e registros do operador, dependendo da topologia e de sua retenção. Um IP dinâmico muda de associação no tempo.</p>
+<p>VPNs e proxies podem fazer o servidor registrar um ponto intermediário. Geolocalização por IP é estimativa cuja granularidade e atualização dependem da base. Coordenadas de dispositivo podem vir de GPS, Wi-Fi ou outras fontes; registre precisão declarada, horário e procedência. Um endereço IP, isoladamente, não identifica inequivocamente uma pessoa.</p>
+<figure><img src="/assets/images/conhecimento/logs.svg" width="600" height="285" alt="Dispositivo: Inicia a requisição · Gateway: Registra IP e porta · Aplicação: Sessão e transação. Para correlacionar, alinhe horários e confirme os identificadores." decoding="async" loading="lazy"><figcaption>Dispositivo, intermediário e serviço podem observar endereços, portas e horários diferentes.</figcaption></figure>
+<h2 id="exemplo-de-correlacao-cronologica">Exemplo de correlação cronológica</h2>
+<p>Exemplo simulado. As faixas que começam por 198.51.100 e 203.0.113 são reservadas à documentação.</p>
+<pre tabindex="0"><code>Fonte      Timestamp original                UTC        Identificador          Registro
+Gateway    2026-05-01T10:03:50-03:00         13:03:50   requisição R42         198.51.100.14:53124
+Auth       2026-05-01T13:03:51Z              13:03:51   sessão S17 · R42       fator aprovado
+Aplicação  2026-05-01T10:04:01-03:00         13:04:01   TX9 · sessão S17       proposta V3 exibida
+Aplicação  2026-05-01T10:04:09-03:00         13:04:09   TX9 · requisição R51   aceite registrado</code></pre>
+<p>Preserve o horário bruto e normalize somente quando houver fuso conhecido. Distinga hora do evento de hora de ingestão. Examine sincronização, deriva, granularidade, latência e duplicidades. Correlação forte combina identificadores específicos e outras relações controladas; proximidade temporal serve como indício a confrontar. Veja o <a href="/artigos/laboratorio.html#logs">laboratório de logs</a>.</p>
+<h2 id="aplicacao-judicial-e-limitacoes">Aplicação judicial e limitações</h2>
+<p>Peça a semântica dos campos, recorte de exportação, filtros, intervalo, origem e política de retenção. Diferencie registro primário de tabelas montadas para apresentação. Avalie controle de acesso, segregação, registros de alterações e preservação criptográfica quando presentes. Rotação, descarte, relógio incorreto e ausência de fonte intermediária podem restringir a reconstrução.</p>
+<h2 id="equivocos-comuns">Equívocos comuns</h2>
+<p>Eventos na mesma sequência de segundos podem pertencer a sessões diferentes. A indicação de uma cidade por IP pode representar ponto de saída da rede. Um valor GPS com várias casas decimais pode ter precisão física inferior à sugerida pela formatação.</p>
+<h2 id="sintese">Síntese</h2>
+<p>Registre cada fonte, preserve os horários brutos e explicite como os identificadores se encadeiam. Trate identidade, localização e intenção como questões separadas.</p>
+<h2 id="referencias">Referências bibliográficas e normativas</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc3339.html">RFC 3339 — Timestamps para protocolos internet</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6598.html">RFC 6598 e espaço compartilhado para CGN</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6888.html">RFC 6888 — Requisitos comuns de CGN</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8200.html">RFC 8200 — IPv6</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc5737.html">RFC 5737 — Endereços IPv4 para documentação</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/92/final">NIST SP 800-92 — Computer Security Log Management</a></li></ul>
+<h2 id="relacionados">Artigos relacionados</h2><ul><li><a href="/artigos/ccb-digital-contestada.html">Contratação eletrônica, CCB digital e evidências bancárias</a></li><li><a href="/artigos/biometria-facial.html">Biometria facial: da captura ao resultado verificável</a></li><li><a href="/artigos/falhas-software-prova-pericial.html">Falhas de software: ambiente, registros e testes controlados</a></li></ul>
+</article></div>
+</main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <strong>FP Perícias Judiciais</strong>
+        <span>© 2026 Fernando Pires · Perito Judicial</span>
+        <span class="content-protection">Conteúdo protegido e monitorado contra reprodução não autorizada.</span>
+        <span class="studio-credit">Desenvolvido e mantido por <a href="https://www.studiol4.com.br" target="_blank" rel="noopener noreferrer">Studio L4</a></span>
+
+        <nav class="footer-legal" aria-label="Links legais">
+          <a href="/privacidade.html">Política de Privacidade</a>
+          <span class="footer-legal-separator" aria-hidden="true">|</span>
+          <a href="/termos.html">Termos de Uso</a>
+        </nav>
+</div>
+    </footer>
+    <a class="floating-whatsapp" href="https://wa.me/5521920200117?text=Ol%C3%A1%2C%20encontrei%20o%20site%20da%20FP%20Per%C3%ADcias%20Judiciais%20e%20gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20inicial%20de%20uma%20demanda%20pericial.%20P%C3%A1gina%20de%20origem%3A%20artigos." target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp">
+      <svg class="floating-whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4.5A11.5 11.5 0 0 0 6.1 21.8L4.8 27l5.3-1.3A11.5 11.5 0 1 0 16 4.5Zm0 2.1a9.4 9.4 0 0 1 7.9 14.5 9.4 9.4 0 0 1-13.2 2.5l-.4-.3-2.7.7.7-2.7-.3-.4A9.4 9.4 0 0 1 16 6.6Zm-3.5 4.5c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.6 4 6.4 5.4 3.1 1.2 3.8.9 4.5.8.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5l-2.5-1.2c-.3-.1-.6-.2-.8.2-.2.3-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.3-.2-1.4-.5-2.7-1.7-1-1-1.7-2.1-1.9-2.4-.2-.4 0-.6.2-.8.2-.2.3-.4.5-.6.2-.2.2-.4.4-.6.1-.3.1-.5 0-.7l-1.1-2.6c-.3-.6-.6-.6-.8-.6h-.5Z"/></svg>
+      <span class="sr-only">Falar pelo WhatsApp</span>
+    </a>
+    <script src="/gabi/widget.js" data-gabi-api="https://fp-gabi-publica.fp-pericias-judiciais.workers.dev/gabi/api/" defer></script>
+</body>
+</html>

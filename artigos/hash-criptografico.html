@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hash criptográfico e integridade digital | FP Perícias Judiciais</title>
+<meta name="description" content="Uma função hash associa uma sequência de bytes a um resumo de tamanho fixo. O resultado permite verificar a integridade em relação a uma referência identificada e documentada.">
+<meta name="theme-color" content="#102a43">
+
+<link rel="canonical" href="https://fppericiasjudiciais.com.br/artigos/hash-criptografico.html">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/conhecimento.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Hash criptográfico e integridade digital">
+<meta property="og:description" content="Uma função hash associa uma sequência de bytes a um resumo de tamanho fixo. O resultado permite verificar a integridade em relação a uma referência identificada e documentada.">
+<meta property="og:url" content="https://fppericiasjudiciais.com.br/artigos/hash-criptografico.html">
+<meta property="og:image" content="https://fppericiasjudiciais.com.br/assets/images/conhecimento/hash.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fppericiasjudiciais.com.br/assets/images/conhecimento/hash.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Hash criptográfico e integridade digital", "description": "Uma função hash associa uma sequência de bytes a um resumo de tamanho fixo. O resultado permite verificar a integridade em relação a uma referência identificada e documentada.", "author": {"@type": "Person", "name": "Fernando Alves Pires Neto", "url": "https://fppericiasjudiciais.com.br/sobre.html"}, "publisher": {"@type": "Organization", "name": "FP Perícias Judiciais", "logo": {"@type": "ImageObject", "url": "https://fppericiasjudiciais.com.br/assets/images/logo-fp.svg"}}, "dateModified": "2026-11-29", "mainEntityOfPage": "https://fppericiasjudiciais.com.br/artigos/hash-criptografico.html", "image": "https://fppericiasjudiciais.com.br/assets/images/conhecimento/hash.png", "inLanguage": "pt-BR", "proficiencyLevel": "Intermediário", "timeRequired": "PT3M", "datePublished": "2026-11-29"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fppericiasjudiciais.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Central de Conhecimento", "item": "https://fppericiasjudiciais.com.br/artigos.html"}, {"@type": "ListItem", "position": 3, "name": "Hash criptográfico e integridade digital", "item": "https://fppericiasjudiciais.com.br/artigos/hash-criptografico.html"}]}</script>
+
+</head>
+<body class="kc">
+<a class="kc-skip" href="#conteudo">Ir ao conteúdo</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/index.html" aria-label="FP Perícias Judiciais">
+          <span class="brand-mark">
+            <img src="/assets/images/logo-fp.svg" alt="" aria-hidden="true">
+          </span>
+          <span class="brand-copy">
+            <strong><span>FP</span> Perícias Judiciais</strong>
+            <small>Fernando Pires · Perito Judicial</small>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Navegação principal">
+          <a href="/index.html">Home</a>
+          <a href="/sobre.html">Sobre</a>
+          <a href="/especialidades.html">Especialidades</a>
+          <a href="/tecnologia-e-inovacao/">Tecnologia e Inovação</a> <a href="/artigos.html" aria-current="location">Central de Conhecimento</a>
+          <a href="/contato.html">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+<main id="conteudo">
+
+<section class="kc-article-top">
+<div class="container"><nav class="kc-breadcrumb" aria-label="Trilha de navegação"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/artigos.html">Central de Conhecimento</a><span aria-hidden="true">/</span><span aria-current="page">Hash criptográfico e integridade digital</span></nav>
+<a class="kc-kicker" href="/artigos.html?tema=hash-e-integridade">Hash e integridade</a>
+<h1>Hash criptográfico e integridade digital</h1><p>Uma função hash associa uma sequência de bytes a um resumo de tamanho fixo. O resultado permite verificar a integridade em relação a uma referência identificada e documentada.</p>
+<div class="kc-byline"><a href="/sobre.html">Fernando Alves Pires Neto</a><span>Intermediário · 3 min</span><span>Publicado em <time datetime="2026-11-29">29/11/2026</time> · Revisão técnica em <time datetime="2026-11-29">29/11/2026</time></span></div>
+</div></section>
+<div class="container kc-reading">
+<aside class="kc-toc"><nav aria-label="Neste artigo"><strong>Neste artigo</strong><ol><li><a href="#objetivos-de-aprendizagem">Objetivos de aprendizagem</a></li><li><a href="#propriedades-criptograficas">Propriedades criptográficas</a></li><li><a href="#efeito-avalanche-na-pratica">Efeito avalanche na prática</a></li><li><a href="#aplicacao-judicial-e-limites">Aplicação judicial e limites</a></li><li><a href="#equivocos-comuns">Equívocos comuns</a></li><li><a href="#sintese">Síntese</a></li><li><a href="#referencias">Referências</a></li><li><a href="#relacionados">Artigos relacionados</a></li></ol></nav></aside>
+<article class="kc-prose">
+<h2 id="objetivos-de-aprendizagem">Objetivos de aprendizagem</h2>
+<p>Comparar algoritmos, interpretar igualdade e divergência de resumos e demonstrar o efeito avalanche com SHA-256.</p>
+<h2 id="propriedades-criptograficas">Propriedades criptográficas</h2>
+<p>Uma função determinística gera o mesmo resumo para a mesma sequência de bytes. Resistência à pré-imagem é a dificuldade de encontrar uma mensagem para um resumo dado. Resistência à segunda pré-imagem é a dificuldade de encontrar outra mensagem com o mesmo resumo de uma mensagem conhecida. Resistência a colisões é a dificuldade de encontrar quaisquer duas entradas distintas com o mesmo resumo. Como o espaço de saídas é finito, colisões existem mesmo para algoritmos fortes.</p>
+<h3 id="md5-sha-1-sha-256-e-sha-512">MD5, SHA-1, SHA-256 e SHA-512</h3>
+<p>MD5 produz 128 bits e SHA-1 produz 160 bits. Ataques de colisão publicados comprometem seu uso como referência única em contextos adversariais. SHA-256 e SHA-512 pertencem à família SHA-2 e produzem respectivamente 256 e 512 bits. Em hexadecimal, cada caractere representa quatro bits. Identifique o algoritmo junto ao resumo.</p>
+<h2 id="efeito-avalanche-na-pratica">Efeito avalanche na prática</h2>
+<p>Uma modificação pequena na entrada tende a espalhar diferenças pelos bits do resultado. O diagrama compara SHA-256 dos textos UTF-8 abc e abd, sem quebra de linha. A quantidade de bits alterados varia por par; teste novas entradas no laboratório.</p>
+<figure><img src="/assets/images/conhecimento/hash.svg" width="600" height="285" alt="Os resumos reais SHA-256 de abc e abd divergem em 122 bits." decoding="async" loading="lazy"><figcaption>Comparação calculada com SHA-256 para dois textos que diferem no último caractere.</figcaption></figure>
+<h2 id="aplicacao-judicial-e-limites">Aplicação judicial e limites</h2>
+<p>Registre algoritmo, identificador do artefato, tamanho, horário, fonte, ferramenta e etapa da cadeia de custódia. Compare o mesmo objeto lógico, do primeiro ao último byte. Uma exportação de PDF pode manter a aparência e alterar os bytes; um contêiner forense pode ainda ter um resumo próprio e um resumo da carga adquirida.</p>
+<p>Hashes diferentes, calculados sob as mesmas condições, demonstram diferença de bytes. Investigam-se a natureza e a causa da diferença. Hashes iguais com SHA-256 sustentam correspondência dos bytes ao padrão verificado. A força da comparação depende também da confiabilidade do resumo de referência e do seu registro.</p>
+<h2 id="equivocos-comuns">Equívocos comuns</h2>
+<p>Igualdade de hashes, isoladamente, não comprova autoria, origem ou legitimidade de uma contratação. Um hash produzido após o recebimento estabelece uma referência a partir daquele ponto. Alterar o nome externo de um arquivo pode deixar intacto o resumo de seu conteúdo.</p>
+<h2 id="sintese">Síntese</h2>
+<p>O hash responde à pergunta de integridade em relação a uma referência. Autenticidade, atribuição e temporalidade exigem evidências próprias. Acesse o <a href="/artigos/laboratorio.html#hash">laboratório SHA-256</a>.</p>
+<h2 id="referencias">Referências bibliográficas e normativas</h2><ul><li><a href="https://csrc.nist.gov/pubs/fips/180-4/final">NIST FIPS 180-4 — Secure Hash Standard</a></li><li><a href="https://csrc.nist.gov/projects/hash-functions">NIST CSRC — Hash Functions</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6151.html">RFC 6151 — Considerações de segurança sobre MD5</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6194.html">RFC 6194 — Considerações de segurança sobre SHA-1</a></li></ul>
+<h2 id="relacionados">Artigos relacionados</h2><ul><li><a href="/artigos/cadeia-de-custodia-digital.html">Cadeia de custódia digital e preservação da evidência</a></li><li><a href="/artigos/assinatura-digital-eletronica.html">Assinaturas eletrônicas e validação digital</a></li><li><a href="/artigos/metadados-documentos-digitais.html">Metadados em documentos digitais</a></li></ul>
+</article></div>
+</main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <strong>FP Perícias Judiciais</strong>
+        <span>© 2026 Fernando Pires · Perito Judicial</span>
+        <span class="content-protection">Conteúdo protegido e monitorado contra reprodução não autorizada.</span>
+        <span class="studio-credit">Desenvolvido e mantido por <a href="https://www.studiol4.com.br" target="_blank" rel="noopener noreferrer">Studio L4</a></span>
+
+        <nav class="footer-legal" aria-label="Links legais">
+          <a href="/privacidade.html">Política de Privacidade</a>
+          <span class="footer-legal-separator" aria-hidden="true">|</span>
+          <a href="/termos.html">Termos de Uso</a>
+        </nav>
+</div>
+    </footer>
+    <a class="floating-whatsapp" href="https://wa.me/5521920200117?text=Ol%C3%A1%2C%20encontrei%20o%20site%20da%20FP%20Per%C3%ADcias%20Judiciais%20e%20gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20inicial%20de%20uma%20demanda%20pericial.%20P%C3%A1gina%20de%20origem%3A%20artigos." target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp">
+      <svg class="floating-whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4.5A11.5 11.5 0 0 0 6.1 21.8L4.8 27l5.3-1.3A11.5 11.5 0 1 0 16 4.5Zm0 2.1a9.4 9.4 0 0 1 7.9 14.5 9.4 9.4 0 0 1-13.2 2.5l-.4-.3-2.7.7.7-2.7-.3-.4A9.4 9.4 0 0 1 16 6.6Zm-3.5 4.5c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.6 4 6.4 5.4 3.1 1.2 3.8.9 4.5.8.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5l-2.5-1.2c-.3-.1-.6-.2-.8.2-.2.3-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.3-.2-1.4-.5-2.7-1.7-1-1-1.7-2.1-1.9-2.4-.2-.4 0-.6.2-.8.2-.2.3-.4.5-.6.2-.2.2-.4.4-.6.1-.3.1-.5 0-.7l-1.1-2.6c-.3-.6-.6-.6-.8-.6h-.5Z"/></svg>
+      <span class="sr-only">Falar pelo WhatsApp</span>
+    </a>
+    <script src="/gabi/widget.js" data-gabi-api="https://fp-gabi-publica.fp-pericias-judiciais.workers.dev/gabi/api/" defer></script>
+</body>
+</html>

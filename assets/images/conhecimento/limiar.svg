@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 285" width="600" height="285" role="img" aria-labelledby="t d">
+  <title id="t">Score e limiar de decisão</title><desc id="d">Em escala fictícia de 0 a 100, o score 74 aparece acima do limiar 70.</desc>
+  <defs><linearGradient id="bg"><stop stop-color="#102b43"/><stop offset="1" stop-color="#0a2237"/></linearGradient></defs>
+  <rect width="600" height="285" fill="url(#bg)"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="24" y="34" text-anchor="start" fill="#f4f8ff" font-size="19">Score e limiar de decisão</text><path d="M24 48L576 48" stroke="#42617b" stroke-width="2" stroke-dasharray="" fill="none"/><path d="M65 155L535 155" stroke="#80e1df" stroke-width="2" stroke-dasharray="" fill="none"/><path d="M394 109L394 190" stroke="#f4c87b" stroke-width="2" stroke-dasharray="4 4" fill="none"/><circle cx="412.8" cy="155" r="8" fill="#f4c87b"/><text x="394" y="218" text-anchor="middle" fill="#f4c87b" font-size="17">Limiar 70</text><text x="415" y="98" text-anchor="middle" fill="#80e1df" font-size="17">Score 74</text><text x="65" y="183" text-anchor="middle" fill="#b7cce0" font-size="16">0</text><text x="535" y="183" text-anchor="middle" fill="#b7cce0" font-size="16">100</text><text x="300" y="258" text-anchor="middle" fill="#b7cce0" font-size="15">Escala fictícia crescente · decisão: score ≥ limiar</text>
+  </g>
+</svg>

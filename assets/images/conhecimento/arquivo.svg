@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 285" width="600" height="285" role="img" aria-labelledby="t d">
+  <title id="t">Camadas de um arquivo digital</title><desc id="d">Três camadas separam conteúdo renderizado, estrutura interna e atributos do sistema de arquivos.</desc>
+  <defs><linearGradient id="bg"><stop stop-color="#102b43"/><stop offset="1" stop-color="#0a2237"/></linearGradient></defs>
+  <rect width="600" height="285" fill="url(#bg)"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="24" y="34" text-anchor="start" fill="#f4f8ff" font-size="19">Camadas de um arquivo digital</text><path d="M24 48L576 48" stroke="#42617b" stroke-width="2" stroke-dasharray="" fill="none"/><rect x="46" y="66" width="508" height="52" rx="9" fill="#173650" stroke="#53758d"/><text x="74" y="98" text-anchor="start" fill="#80e1df" font-size="18">Conteúdo visível</text><text x="534" y="97" text-anchor="end" fill="#b7cce0" font-size="14">Páginas e imagens renderizadas</text><rect x="64" y="131" width="472" height="52" rx="9" fill="#173650" stroke="#53758d"/><text x="92" y="163" text-anchor="start" fill="#80e1df" font-size="18">Estrutura interna</text><text x="516" y="162" text-anchor="end" fill="#b7cce0" font-size="14">Objetos, XMP e propriedades</text><rect x="82" y="196" width="436" height="52" rx="9" fill="#173650" stroke="#53758d"/><text x="110" y="228" text-anchor="start" fill="#80e1df" font-size="18">Sistema de arquivos</text><text x="498" y="227" text-anchor="end" fill="#b7cce0" font-size="14">Atributos externos ao conteúdo</text>
+  </g>
+</svg>

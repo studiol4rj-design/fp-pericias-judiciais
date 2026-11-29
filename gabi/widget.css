@@ -49,3 +49,4 @@ input:not([type=checkbox]) { min-width:0; width:100%; padding:7px 9px; border:1p
   .launch { transition:background 130ms, box-shadow 130ms; }
   .launch:hover { background:#183b5e; box-shadow:0 8px 28px #08132360; }
 }
+.knowledge-links { display: grid; gap: .24rem; margin-top: .35rem; }

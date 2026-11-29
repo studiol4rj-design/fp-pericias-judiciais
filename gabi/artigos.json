@@ -1,0 +1,156 @@
+[
+  {
+    "title": "Metadados em documentos digitais",
+    "url": "/artigos/metadados-documentos-digitais.html",
+    "keywords": [
+      "metadados",
+      "exif",
+      "xmp",
+      "iptc",
+      "exiftool"
+    ]
+  },
+  {
+    "title": "Hash criptográfico e integridade digital",
+    "url": "/artigos/hash-criptografico.html",
+    "keywords": [
+      "sha256",
+      "sha-256",
+      "md5",
+      "sha1",
+      "sha-1",
+      "sha512",
+      "sha-512",
+      "hash",
+      "checksum"
+    ]
+  },
+  {
+    "title": "Biometria facial: da captura ao resultado verificável",
+    "url": "/artigos/biometria-facial.html",
+    "keywords": [
+      "biometria",
+      "selfie",
+      "prova de vida",
+      "liveness",
+      "pad",
+      "face",
+      "facial",
+      "score",
+      "limiar",
+      "quadrante",
+      "landmarks",
+      "reconhecimento"
+    ]
+  },
+  {
+    "title": "Assinaturas eletrônicas e validação digital",
+    "url": "/artigos/assinatura-digital-eletronica.html",
+    "keywords": [
+      "assinatura",
+      "certificado",
+      "icp",
+      "pades",
+      "ocsp",
+      "carimbo"
+    ]
+  },
+  {
+    "title": "Logs e trilhas de auditoria: como correlacionar registros",
+    "url": "/artigos/logs-trilhas-auditoria.html",
+    "keywords": [
+      "log",
+      "logs",
+      "trilha",
+      "ipv4",
+      "ipv6",
+      "ip",
+      "cgnat",
+      "gps",
+      "timestamp",
+      "nat",
+      "vpn"
+    ]
+  },
+  {
+    "title": "Computação Forense e prova judicial",
+    "url": "/artigos/computacao-forense-prova-judicial.html",
+    "keywords": [
+      "computação forense",
+      "perícia digital",
+      "perito judicial",
+      "evidência digital",
+      "materialidade"
+    ]
+  },
+  {
+    "title": "Cadeia de custódia digital e preservação da evidência",
+    "url": "/artigos/cadeia-de-custodia-digital.html",
+    "keywords": [
+      "cadeia",
+      "custódia",
+      "preservação",
+      "integridade",
+      "aquisição",
+      "forense"
+    ]
+  },
+  {
+    "title": "Contratação eletrônica, CCB digital e evidências bancárias",
+    "url": "/artigos/ccb-digital-contestada.html",
+    "keywords": [
+      "ccb",
+      "banco",
+      "bancária",
+      "contrato",
+      "contratação",
+      "otp",
+      "kyc",
+      "aceite"
+    ]
+  },
+  {
+    "title": "Grafoscopia e Documentoscopia: como se examina uma assinatura",
+    "url": "/artigos/assinatura-contestada-grafotecnia.html",
+    "keywords": [
+      "grafoscopia",
+      "documentoscopia",
+      "grafotecnia",
+      "manuscrita",
+      "escrita",
+      "rasura"
+    ]
+  },
+  {
+    "title": "Como atua o assistente técnico judicial em perícia digital",
+    "url": "/artigos/assistente-tecnico-judicial.html",
+    "keywords": [
+      "assistente técnico",
+      "assistência técnica",
+      "quesitos",
+      "parecer"
+    ]
+  },
+  {
+    "title": "Prints como prova judicial: contexto e limites",
+    "url": "/artigos/prints-como-prova-judicial.html",
+    "keywords": [
+      "print",
+      "captura de tela",
+      "screenshot",
+      "whatsapp"
+    ]
+  },
+  {
+    "title": "Falhas de software: ambiente, registros e testes controlados",
+    "url": "/artigos/falhas-software-prova-pericial.html",
+    "keywords": [
+      "software",
+      "versão",
+      "sistema",
+      "erro",
+      "falha",
+      "reprodução"
+    ]
+  }
+]

@@ -70,6 +70,44 @@
   const returns=$('.return-form'), suggestionBar=$('.suggestions'), stored='fp-gabi-review-session';
   let config, token, closed=false, requested=false, busy=false, initialized=false;
   let opener=launch;
+  let knowledge;
+  const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  function articleCatalog() {
+    if (!knowledge) {
+      knowledge = fetch('/gabi/artigos.json', {signal:AbortSignal.timeout(4_000)})
+        .then(response => response.ok ? response.json() : [])
+        .then(data => Array.isArray(data) ? data : [])
+        .catch(() => { knowledge = undefined; return []; });
+    }
+    return knowledge;
+  }
+  async function recommend(query,item) {
+    if (!query) return;
+    const words = ' ' + normalize(query).replace(/[^a-z0-9-]+/g,' ').trim() + ' ';
+    const results = (await articleCatalog()).flatMap(entry => {
+      if (typeof entry.title !== 'string' || !/^\/artigos\/[a-z0-9-]+\.html$/.test(entry.url) || !Array.isArray(entry.keywords)) return [];
+      const relevance = entry.keywords.reduce((points,key) => {
+        const term = normalize(key);
+        return points + (words.includes(' ' + term + ' ') ? (term.includes(' ') ? 3 : 1) : 0);
+      }, 0);
+      return relevance ? [{entry,relevance}] : [];
+    }).sort((a,b) => b.relevance-a.relevance).slice(0,2);
+    if (!results.length || !item.isConnected) return;
+    const group = document.createElement('div');
+    group.className = 'knowledge-links';
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label','Leituras da Central de Conhecimento');
+    for (const {entry} of results) {
+      if (item.querySelector('a[href="' + entry.url + '"]')) continue;
+      const link = document.createElement('a');
+      link.href = entry.url;
+      link.textContent = entry.title;
+      group.append(link);
+    }
+    if (!group.childElementCount) return;
+    item.append(group);
+    if (log.lastElementChild === item) log.scrollTop = log.scrollHeight;
+  }
   try { token=sessionStorage.getItem(stored); } catch {}
   function save(value) {
     token=value;
@@ -101,6 +139,7 @@
       item.append(a);
     }
     log.append(item); log.scrollTop=log.children.length===1 ? 0 : log.scrollHeight;
+    return item;
   }
   function render() {
     privacyBlock.hidden=Boolean(token)||accepted.checked;
@@ -125,7 +164,12 @@
     if(token) {
       try {
         const history=await api('session');
-        history.history.forEach(msg=>add(msg.body,msg.role,msg.link,msg.sources));
+        let query;
+        for (const msg of history.history) {
+          const item = add(msg.body,msg.role,msg.link,msg.sources);
+          if (msg.role === 'visitor') query = msg.body;
+          else { void recommend(query,item); query = undefined; }
+        }
         closed=history.status==='closed'; requested=history.requested;
         if(requested) status.textContent='Pedido de retorno registrado.';
       } catch(error) {
@@ -168,7 +212,8 @@
       await ensureSession();
       const answer=await api('message',{text});
       if(!answer.blocked) add(text,'visitor');
-      add(answer.text,'assistant',answer.link,answer.sources);
+      const item = add(answer.text,'assistant',answer.link,answer.sources);
+      if (!answer.blocked) void recommend(text,item);
       if(!answer.blocked || answer.offer) field.value='';
       if(answer.openReturn&&!requested) showReturnForm();
       render();
