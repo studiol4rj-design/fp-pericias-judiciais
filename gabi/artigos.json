@@ -155,7 +155,9 @@
     "url": "/artigos/prints-como-prova-judicial.html",
     "keywords": [
       "print",
+      "prints",
       "captura de tela",
+      "capturas de tela",
       "screenshot",
       "whatsapp"
     ]
@@ -164,12 +166,23 @@
     "title": "Falhas de software: ambiente, registros e testes controlados",
     "url": "/artigos/falhas-software-prova-pericial.html",
     "keywords": [
+      "falha de software",
+      "falhas de software",
+      "erro de software",
+      "bug no aplicativo",
+      "erro no aplicativo",
+      "erro no sistema",
+      "falha no sistema",
+      "falha no aplicativo",
+      "software trava",
+      "sistema trava",
+      "aplicativo trava",
+      "reproduzir a falha"
+    ],
+    "requiresAny": [
       "software",
-      "versão",
-      "sistema",
-      "erro",
-      "falha",
-      "reprodução"
+      "aplicativo",
+      "sistema"
     ]
   }
 ]

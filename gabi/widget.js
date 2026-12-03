@@ -84,8 +84,8 @@
     }
     return knowledge;
   }
-  async function recommend(query,item) {
-    if (!query) return;
+  async function recommend(query,item,link) {
+    if (!query || link === '/parecer-tecnico/') return;
     const words = ' ' + normalize(query).replace(/[^a-z0-9-]+/g,' ').trim() + ' ';
     const results = (await articleCatalog()).flatMap(entry => {
       if (typeof entry.title !== 'string' || !/^\/artigos\/[a-z0-9-]+\.html$/.test(entry.url) || !Array.isArray(entry.keywords)) return [];
@@ -173,7 +173,7 @@
         for (const msg of history.history) {
           const item = add(msg.body,msg.role,msg.link,msg.sources);
           if (msg.role === 'visitor') query = msg.body;
-          else { void recommend(query,item); query = undefined; }
+          else { void recommend(query,item,msg.link); query = undefined; }
         }
         closed=history.status==='closed'; requested=history.requested;
         if(requested) status.textContent='Pedido de retorno registrado.';
@@ -218,7 +218,7 @@
       const answer=await api('message',{text});
       if(!answer.blocked) add(text,'visitor');
       const item = add(answer.text,'assistant',answer.link,answer.sources);
-      if (!answer.blocked && !answer.outOfScope) void recommend(text,item);
+      if (!answer.blocked && !answer.outOfScope) void recommend(text,item,answer.link);
       if(!answer.blocked || answer.offer) field.value='';
       if(answer.openReturn&&!requested) showReturnForm();
       render();
