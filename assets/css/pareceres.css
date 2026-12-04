@@ -25,7 +25,10 @@
   padding-block: clamp(2.3rem, 5vw, 4.7rem);
 }
 .op-hero-general { --page-art: url("../images/hero-juridico-tecnologia-web.jpg"); }
-.op-hero-finance { --page-art: url("../images/hero-tecnologia-inovacao.webp"); }
+.op-hero-finance {
+  --page-art: url("../images/hero-operacoes-setor-financeiro.webp");
+  --page-art-shade: linear-gradient(90deg, #061423 0%, #071629f0 33%, #071629ba 55%, #08182b26 76%, #08182b12 100%);
+}
 .op-hero h1 {
   max-width: 25ch;
   font-size: clamp(2.05rem, 4.15vw, 4.1rem);
@@ -160,4 +163,11 @@
   .op-page [id] { scroll-margin-top: 10rem; }
   .op-steps li { display: flex; gap: .8rem; }
   .op-hero .btn, .op-feature .btn, .op-cta .btn { white-space: normal; text-align: center; }
+}
+
+@media (max-width: 840px) {
+  .op-page .op-hero-finance {
+    --page-art-shade: linear-gradient(180deg, #071629b8 0%, #071629dc 10rem, #071629 22rem);
+    background: var(--page-art-shade), var(--page-art) 80% top / auto 22rem no-repeat, #071629;
+  }
 }
