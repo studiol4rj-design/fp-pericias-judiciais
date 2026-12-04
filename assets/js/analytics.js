@@ -7,7 +7,7 @@
   const key = "fp_analytics_consent_v1";
   const disabled = "ga-disable-" + id;
   const events = new Set([
-    "click_whatsapp", "click_email", "gabi_chat_start", "gabi_contact_referral",
+    "click_whatsapp", "click_email", "click_contact_cta", "gabi_chat_start", "gabi_contact_referral",
     "gabi_callback_request", "contact_form_submit"
   ]);
   // Public values from the subject select in contato.html; no free-text queries.
@@ -193,6 +193,9 @@
   document.addEventListener("click", event => {
     const link = event.target.closest?.("a[href]");
     const href = link?.getAttribute("href") || "";
+    if (link?.hasAttribute("data-contact-intent") && href.startsWith("/contato.html?area=")) {
+      window.fpAnalyticsEvent("click_contact_cta");
+    }
     if (/^mailto:/i.test(href)) window.fpAnalyticsEvent("click_email");
     if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) {
       window.fpAnalyticsEvent("click_whatsapp");

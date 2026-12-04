@@ -85,10 +85,13 @@
     return knowledge;
   }
   async function recommend(query,item,link) {
-    if (!query || link === '/parecer-tecnico/') return;
+    if (!query) return;
     const words = ' ' + normalize(query).replace(/[^a-z0-9-]+/g,' ').trim() + ' ';
     const results = (await articleCatalog()).flatMap(entry => {
-      if (typeof entry.title !== 'string' || !/^\/artigos\/[a-z0-9-]+\.html$/.test(entry.url) || !Array.isArray(entry.keywords)) return [];
+      const service = entry.url === '/parecer-tecnico/' || entry.url === '/parecer-tecnico-contratacao-eletronica/';
+      if (entry.url === link || (link === '/parecer-tecnico/' && !service)) return [];
+      if (link === '/parecer-tecnico-contratacao-eletronica/' && entry.url === '/artigos/assistente-tecnico-judicial.html') return [];
+      if (typeof entry.title !== 'string' || (!service && !/^\/artigos\/[a-z0-9-]+\.html$/.test(entry.url)) || !Array.isArray(entry.keywords)) return [];
       if (Array.isArray(entry.requiresAny) && !entry.requiresAny.some(term => words.includes(' ' + normalize(term) + ' '))) return [];
       const relevance = entry.keywords.reduce((points,key) => {
         const term = normalize(key);
@@ -100,7 +103,7 @@
     const group = document.createElement('div');
     group.className = 'knowledge-links';
     group.setAttribute('role','group');
-    group.setAttribute('aria-label','Leituras da Central de Conhecimento');
+    group.setAttribute('aria-label','Conteúdos relacionados');
     for (const {entry} of results) {
       if (item.querySelector('a[href="' + entry.url + '"]')) continue;
       const link = document.createElement('a');
@@ -136,7 +139,8 @@
       const a=document.createElement('a'); a.href=link; if(link==="/contato.html") a.addEventListener("click",()=>window.fpAnalyticsEvent?.("gabi_contact_referral")); a.textContent=link==='/contato.html'?'Falar com o perito':'Saiba mais no site'; item.append(a);
     }
     for (const source of sources) {
-      if (!/^https:\/\/(?:www\.planalto\.gov\.br|atos\.cnj\.jus\.br|www\.cnj\.jus\.br|doi\.org)\//.test(source.url)) continue;
+      const officialNorm = /^https:\/\/www\.bcb\.gov\.br\/estabilidadefinanceira\/exibenormativo\?numero=(?:4949|4893|5274)&tipo=Resolu%C3%A7%C3%A3o\+CMN$/;
+      if (!officialNorm.test(source.url) && !/^https:\/\/(?:www\.planalto\.gov\.br|atos\.cnj\.jus\.br|www\.cnj\.jus\.br|doi\.org)\//.test(source.url)) continue;
       const a=document.createElement('a');
       a.href=source.url; a.target='_blank'; a.rel='noopener noreferrer';
       a.textContent=source.label;

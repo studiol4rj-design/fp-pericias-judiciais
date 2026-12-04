@@ -1,0 +1,128 @@
+.op-page {
+  --op-ink: #102a43;
+  --op-muted: #edf3f7;
+  --op-gold: #f1cb84;
+  --op-border: #d9e3eb;
+  background: #f8fafc;
+}
+.op-page main { min-width: 0; }
+.op-page #fp-cookie-panel { padding: 0; }
+.op-hero .breadcrumbs > a + a::before { content: '/'; margin-inline-end: .4rem; color: var(--op-gold); }
+.op-page [id] { scroll-margin-top: 8rem; }
+.op-skip {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: .75rem 1rem;
+  color: var(--op-ink);
+  background: #fff;
+  clip-path: inset(50%);
+}
+.op-skip:focus { clip-path: none; }
+.op-hero {
+  --page-art-shade: linear-gradient(104deg, #071625 0%, #0a2036fa 42%, #0c2338d9 59%, #10294030 100%);
+  padding-block: clamp(2.3rem, 5vw, 4.7rem);
+}
+.op-hero-general { --page-art: url("../images/hero-juridico-tecnologia-web.jpg"); }
+.op-hero-finance { --page-art: url("../images/hero-tecnologia-inovacao.webp"); }
+.op-hero h1 {
+  max-width: 25ch;
+  font-size: clamp(2.05rem, 4.15vw, 4.1rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.op-hero p { max-width: 68ch; font-size: clamp(.98rem, 1.6vw, 1.1rem); }
+.op-hero .op-lead { max-width: 54ch; color: var(--op-gold); font-size: clamp(1.08rem, 2vw, 1.31rem); font-weight: 650; }
+.op-toc { background: #fff; border-bottom: 1px solid var(--op-border); }
+.op-toc .container { display: flex; flex-wrap: wrap; gap: .45rem 1.55rem; padding-block: .85rem; }
+.op-toc a { color: var(--op-ink); font-weight: 650; text-decoration-color: #a8702c; text-underline-offset: .24em; }
+.op-section { padding-block: clamp(2.7rem, 6vw, 5rem); }
+.op-section h2, .op-feature h2 {
+  max-width: 35ch;
+  margin: 0 0 1.12rem;
+  color: var(--op-ink);
+  font-size: clamp(1.6rem, 3.4vw, 2.7rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.op-prose, .op-section > .container > p { max-width: 76ch; }
+.op-section p + p { margin-top: .82rem; }
+.op-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.9rem, 2vw, 1.35rem); margin-top: 1.6rem; }
+.op-area-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.op-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: clamp(1.1rem, 2.4vw, 1.7rem);
+  color: var(--op-ink);
+  background: #fff;
+  border: 1px solid var(--op-border);
+  border-radius: .8rem;
+  box-shadow: 0 8px 20px #102a430a;
+}
+.op-card h3, .op-steps h3 { margin: 0; font-size: 1.14rem; line-height: 1.28; color: var(--op-ink); }
+.op-card p { margin: 0; }
+.op-card .op-norm-note { font-size: .94rem; }
+.op-icon {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: .58rem;
+  color: #704710;
+  background: #f8eedb;
+}
+.op-icon svg { width: 1.4rem; height: 1.4rem; }
+.op-link { color: #1b5873; font-weight: 700; text-underline-offset: .21em; }
+.op-card .op-link:first-of-type { margin-top: auto; }
+.op-list { margin: 0; padding-inline-start: 1.2rem; }
+.op-list li + li { margin-top: .38rem; }
+.op-list li::marker { color: #926019; }
+.op-muted { background: var(--op-muted); }
+.op-pullout .container { border-inline-start: 3px solid #b68745; padding-inline-start: clamp(1.15rem, 4vw, 2.4rem); }
+.op-duo, .op-method { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start; }
+.op-audience h2 { margin-bottom: .35rem; }
+.op-feature, .op-dark, .op-cta { color: #eaf1f7; background: radial-gradient(ellipse at 90% 0, #244c6c, transparent 70%), #0c253b; }
+:is(.op-feature,.op-dark,.op-cta) h2 { color: #fff; }
+:is(.op-feature,.op-dark,.op-cta) p { color: #dce7f3; }
+.op-dark .op-card p { color: var(--op-ink); }
+.op-feature-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.3rem, 5vw, 4rem); align-items: stretch; padding-block: clamp(2.2rem, 5vw, 3.7rem); }
+.op-feature .btn { margin-top: 1.15rem; }
+.op-feature-image { min-height: 14rem; border-radius: .8rem; background: #142f47 url("../images/hero-tecnologia-inovacao.webp") 61% center / cover; }
+.op-steps, .op-flow { list-style: none; padding: 0; margin: 1rem 0 0; }
+.op-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .95rem; }
+.op-steps li { background: #fff; border-top: 3px solid #b68745; border-radius: .42rem; padding: 1rem; }
+.op-steps p { margin-top: .48rem; }
+.op-step-number { display: inline-block; margin-bottom: .65rem; color: #754a13; font-weight: 750; font-variant-numeric: tabular-nums; }
+.op-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1.75rem 0 0; gap: .9rem; }
+.op-roles div { padding: 1rem 1.25rem; background: var(--op-muted); border-radius: .55rem; }
+.op-roles dt { font-weight: 750; }
+.op-roles dd { margin: .35rem 0 0; }
+.op-faq { max-width: 56rem; display: grid; gap: .65rem; }
+.op-faq details { padding: .82rem 1rem; background: #fff; border: 1px solid var(--op-border); border-radius: .5rem; }
+.op-faq summary { font-weight: 750; color: var(--op-ink); cursor: pointer; }
+.op-faq p { margin: .65rem 0 0; }
+.op-norm-scope { margin-top: 1.4rem; }
+.op-benefits > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1.05rem; padding: 0; list-style: none; }
+.op-benefits li, .op-flow li { border-inline-start: 2px solid #b68745; padding: .65rem .9rem; background: var(--op-muted); border-radius: .2rem .45rem .45rem .2rem; }
+.op-benefits li + li { margin: 0; }
+.op-flow li + li { margin-top: .45rem; }
+.op-inline-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: .8rem; }
+.op-cta-actions { margin: 1.2rem 0; }
+@media (max-width: 1050px) {
+  .op-area-grid, .op-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 840px) {
+  .op-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .op-hero { --page-art-shade: linear-gradient(100deg, #071625f5 0%, #0a2036eb 56%, #0c2338bf 100%); }
+}
+@media (max-width: 630px) {
+  .op-grid, .op-method, .op-duo, .op-feature-inner, .op-roles, .op-benefits > ul, .op-steps { grid-template-columns: minmax(0, 1fr); }
+  .op-page [id] { scroll-margin-top: 10rem; }
+  .op-feature-image { min-height: 10.5rem; }
+  .op-steps li { display: flex; gap: .8rem; }
+  .op-hero .btn, .op-feature .btn, .op-cta .btn { white-space: normal; text-align: center; }
+}

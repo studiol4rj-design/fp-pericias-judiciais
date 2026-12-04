@@ -1,5 +1,65 @@
 [
   {
+    "title": "Pareceres Técnicos Especializados em TI e Computação Forense",
+    "url": "/parecer-tecnico/",
+    "keywords": [
+      "parecer técnico em ti",
+      "parecer técnico em computação forense",
+      "parecer técnico extrajudicial",
+      "avaliação tecnológica institucional",
+      "avaliação técnica de processos digitais",
+      "proposta de parecer técnico",
+      "avaliação preventiva de processos digitais"
+    ],
+    "requiresAny": [
+      "parecer",
+      "avaliação",
+      "proposta"
+    ]
+  },
+  {
+    "title": "Parecer Técnico em Contratação Eletrônica e Conformidade Tecnológica",
+    "url": "/parecer-tecnico-contratacao-eletronica/",
+    "keywords": [
+      "parecer técnico para instituições financeiras",
+      "parecer técnico para bancos",
+      "parecer para instituição financeira",
+      "contratação eletrônica",
+      "contratação digital",
+      "conformidade tecnológica",
+      "conformidade regulatória",
+      "regulamentações do banco central",
+      "normas do bacen",
+      "bacen",
+      "banco central",
+      "4949",
+      "4893",
+      "5274",
+      "4 949",
+      "4 893",
+      "5 274",
+      "biometria facial",
+      "segurança tecnológica",
+      "governança e gestão de riscos",
+      "avaliação preventiva"
+    ],
+    "requiresAny": [
+      "parecer",
+      "compliance",
+      "regulatório",
+      "conformidade",
+      "governança",
+      "instituição financeira",
+      "instituições financeiras",
+      "banco central",
+      "bacen",
+      "cmn",
+      "regulamentações",
+      "institucional",
+      "avaliação preventiva"
+    ]
+  },
+  {
     "title": "Metadados em documentos digitais",
     "url": "/artigos/metadados-documentos-digitais.html",
     "keywords": [
