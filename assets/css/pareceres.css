@@ -144,7 +144,15 @@
 .op-faq details { padding: .82rem 1rem; background: #fff; border: 1px solid var(--op-border); border-radius: .5rem; }
 .op-faq summary { font-weight: 750; color: var(--op-ink); cursor: pointer; }
 .op-faq p { margin: .65rem 0 0; }
-.op-norm-scope { margin-top: 1.4rem; }
+.op-norm-scope {
+  margin-top: clamp(.8rem, 2vw, 1.35rem);
+  padding: .85rem clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #f0cb832c;
+  border-inline-start: 3px solid var(--op-gold);
+  border-radius: .45rem;
+  background: #f1f7ff09;
+}
+.op-norm-scope p { margin: 0; }
 .op-benefits > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1.05rem; padding: 0; list-style: none; }
 .op-benefits li, .op-flow li { border-inline-start: 2px solid #b68745; padding: .65rem .9rem; background: var(--op-muted); border-radius: .2rem .45rem .45rem .2rem; }
 .op-benefits li + li { margin: 0; }
