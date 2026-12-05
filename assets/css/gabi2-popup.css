@@ -1,0 +1,39 @@
+.gabi2-launcher {
+  position: fixed;
+  z-index: 29;
+  right: 18px;
+  bottom: var(--gabi2-bottom, 18px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 13px 5px 5px;
+  border: 1px solid #e7bc72;
+  border-radius: 999px;
+  background: #0b2239;
+  color: #fff;
+  box-shadow: 0 8px 24px #08132342;
+  font: 15px/1.45 Arial, system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.gabi2-launcher img {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d2a963;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.gabi2-launcher:hover {
+  background: #183b5e;
+  color: #fff;
+}
+
+.gabi2-launcher:focus-visible {
+  outline: 3px solid #3678ae;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .gabi2-launcher { right: 11px; }
+}

@@ -1,9 +1,4 @@
-/* FP Perícias Judiciais — integração planejada da Gabi 2.0.
- * INATIVO até hospedagem HTTPS do novo motor e homologação.
- * Inserir no HTML: <script src="/assets/js/gabi2-popup.js"
- *   data-gabi-url="https://ORIGEM-REAL-VALIDADA/" defer></script>
- * Remover o widget antigo na mesma publicação; nunca executar ambos.
- */
+/* FP Perícias Judiciais — abertura da Gabi 2.0 em janela independente. */
 (() => {
   'use strict';
   const script = document.currentScript;
@@ -17,6 +12,39 @@
     if (destination.protocol !== 'https:' || destination.username || destination.password ||
         destination.search || destination.hash || destination.pathname !== '/') return;
   } catch { return; }
+
+  const stylesheet = document.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = '/assets/css/gabi2-popup.css';
+  document.head.append(stylesheet);
+
+  const launcher = document.createElement('a');
+  launcher.className = 'gabi2-launcher';
+  launcher.dataset.gabiOpen = '';
+  launcher.href = '/contato.html';
+  launcher.setAttribute('aria-label', 'Converse com a Gabi, Secretária Virtual Inteligente');
+  const avatar = document.createElement('img');
+  avatar.src = '/gabi/avatar.webp';
+  avatar.width = 44;
+  avatar.height = 44;
+  avatar.alt = '';
+  const label = document.createElement('strong');
+  label.textContent = 'Gabi';
+  launcher.append(avatar, label);
+  document.body.append(launcher);
+
+  const whatsapp = document.querySelector('.floating-whatsapp');
+  if (whatsapp) {
+    const positionLauncher = () => {
+      const bounds = whatsapp.getBoundingClientRect();
+      const visible = bounds.height && getComputedStyle(whatsapp).visibility === 'visible';
+      const bottom = visible ? Math.max(18, window.innerHeight - bounds.top + 12) : 18;
+      launcher.style.setProperty('--gabi2-bottom', `${bottom}px`);
+    };
+    positionLauncher();
+    new ResizeObserver(positionLauncher).observe(whatsapp);
+    window.addEventListener('resize', positionLauncher);
+  }
 
   let popup;
   const openGabi = () => {
@@ -37,10 +65,18 @@
       'toolbar=no', 'location=no', 'status=no',
       'scrollbars=yes', 'resizable=yes'
     ].join(',');
-    popup = window.open(destination.href, 'fp_gabi_2_atendimento', features);
+    // Abra em branco para desvincular a janela do site antes de navegar.
+    popup = window.open('about:blank', 'fp_gabi_2_atendimento', features);
     if (!popup) return false;
-    try { popup.opener = null; } catch { /* controle do navegador */ }
-    popup.focus();
+    try {
+      popup.opener = null;
+      popup.location.replace(destination.href);
+      popup.focus();
+    } catch {
+      popup.close();
+      popup = null;
+      return false;
+    }
     return true;
   };
 

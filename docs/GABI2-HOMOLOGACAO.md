@@ -1,6 +1,6 @@
 # Gabi 2.0 — preparação de integração (branch de homologação)
 
-**Situação:** código de abertura preparado, inativo; `main` e site público NÃO alterados.
+Este documento registra a preparação da integração antes da ativação no site público. O script da Gabi 2.0 passa a ser incluído no HTML na publicação de produção.
 
 ## Infraestrutura confirmada em 05/12/2026
 
