@@ -40,6 +40,13 @@
 }
 
 .home-hero h1 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.home-hero__name {
+  display: block;
   margin: 0 0 calc(24 * var(--hero-unit)) -.05em;
   color: var(--hero-ink);
   font-size: calc(90 * var(--hero-unit));
@@ -48,7 +55,7 @@
   letter-spacing: -.045em;
 }
 
-.home-hero h1::after {
+.home-hero__name::after {
   display: block;
   width: calc(171 * var(--hero-unit));
   height: calc(8 * var(--hero-unit));
@@ -64,6 +71,7 @@
 }
 
 .home-hero__subtitle {
+  display: block;
   max-width: 100%;
   margin-bottom: calc(28 * var(--hero-unit));
   font-size: calc(29 * var(--hero-unit));
@@ -208,7 +216,7 @@
 }
 
 @media (min-width: 1001px) {
-  .home-hero h1,
+  .home-hero__name,
   .home-hero__proof h2,
   .home-hero__action {
     white-space: nowrap;
@@ -264,7 +272,7 @@
     font-size: clamp(.73rem, 2.2vw, 1rem);
   }
 
-  .home-hero h1 {
+  .home-hero__name {
     font-size: clamp(2.45rem, 8vw, 4.6rem);
   }
 
