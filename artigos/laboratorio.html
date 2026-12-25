@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laboratório de Conhecimento | FP Perícias Judiciais</title>
-<meta name="description" content="Experimentos educativos sobre hash, metadados, biometria, logs, assinatura digital e custódia.">
+<title>Laboratório de Prova Digital: simulações | FP Perícias</title>
+<meta name="description" content="Simulações educativas no navegador sobre hash SHA-256, metadados, biometria, logs, assinatura digital e cadeia de custódia.">
 <meta name="theme-color" content="#102a43">
 
 <link rel="canonical" href="https://fppericiasjudiciais.com.br/artigos/laboratorio.html">
@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="/assets/css/conhecimento.css">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Laboratório de Conhecimento">
-<meta property="og:description" content="Experimentos educativos sobre hash, metadados, biometria, logs, assinatura digital e custódia.">
+<meta property="og:title" content="Laboratório de Prova Digital: simulações | FP Perícias">
+<meta property="og:description" content="Simulações educativas no navegador sobre hash SHA-256, metadados, biometria, logs, assinatura digital e cadeia de custódia.">
 <meta property="og:url" content="https://fppericiasjudiciais.com.br/artigos/laboratorio.html">
 <meta property="og:image" content="https://fppericiasjudiciais.com.br/assets/images/conhecimento/hash.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,7 +26,7 @@
 <a class="kc-skip" href="#conteudo">Ir ao conteúdo</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/index.html" aria-label="FP Perícias Judiciais">
+        <a class="brand" href="/" aria-label="FP Perícias Judiciais">
           <span class="brand-mark">
             <img src="/assets/images/logo-fp.svg" alt="" aria-hidden="true">
           </span>
@@ -36,7 +36,7 @@
           </span>
         </a>
         <nav class="site-nav" aria-label="Navegação principal">
-          <a href="/index.html">Home</a>
+          <a href="/">Home</a>
           <a href="/sobre.html">Sobre</a>
           <a href="/especialidades.html">Especialidades</a>
           <a href="/tecnologia-e-inovacao/">Tecnologia e Inovação</a> <a href="/artigos.html" aria-current="location">Central de Conhecimento</a>
@@ -73,6 +73,7 @@
 </div>
 <button type="button" class="kc-button" id="hash-run">Calcular e comparar</button>
 <output id="hash-result" aria-live="polite"></output>
+<p>Leia também: <a href="/artigos/hash-criptografico.html">Hash criptográfico e integridade digital</a>.</p>
 </section>
 <section id="metadados" aria-labelledby="meta-title">
 <h2 id="meta-title">Metadados de um arquivo local</h2>
@@ -85,6 +86,7 @@
 <p>Explore as marcações sobre o avatar da Gabi, a assistente virtual da FP Perícias Judiciais. As variações do retrato foram produzidas para fins didáticos.</p>
 <label for="face-layer">Camada</label><select id="face-layer"><option value="quadrantes">Quadrantes faciais</option><option value="landmarks">Pontos de referência</option><option value="proporcoes">Distâncias e proporções</option><option value="pose">Ângulos de pose</option><option value="qualidade">Qualidade de captura</option></select>
 <img id="face-image" src="/assets/images/conhecimento/quadrantes.svg" width="600" height="285" alt="Retrato da Gabi dividido pela linha pupilar e pelo eixo mediano projetado." loading="lazy">
+<p>Leia também: <a href="/artigos/biometria-facial.html">Biometria facial e prova digital</a>.</p>
 </section>
 <section id="score" aria-labelledby="score-title">
 <h2 id="score-title">Score biométrico e limiar</h2>
@@ -101,6 +103,7 @@
 <div class="kc-table-scroll" tabindex="0" aria-label="Tabela dos eventos simulados"><table>
 <thead><tr><th scope="col">Evento</th><th scope="col">Horário bruto</th><th scope="col">UTC</th><th scope="col">Transação</th></tr></thead>
 <tbody id="log-rows"></tbody></table></div>
+<p>Leia também: <a href="/artigos/logs-trilhas-auditoria.html">Logs e trilhas de auditoria</a>.</p>
 </section>
 <section id="assinatura" aria-labelledby="sign-title">
 <h2 id="sign-title">Assinatura digital e alteração do conteúdo</h2>
@@ -108,6 +111,7 @@
 <label for="sign-mode">Versão para verificação</label><select id="sign-mode"><option value="original">Versão assinada</option><option value="altered">Versão alterada</option></select>
 <button type="button" class="kc-button" id="sign-run">Assinar e verificar</button>
 <output id="sign-result" aria-live="polite"></output>
+<p>Leia também: <a href="/artigos/assinatura-digital-eletronica.html">Assinaturas eletrônicas e validação digital</a>.</p>
 </section>
 <section id="custodia" aria-labelledby="custody-title">
 <h2 id="custody-title">Cadeia de custódia de um artefato</h2>
@@ -116,6 +120,7 @@
 <button type="button" class="kc-button" id="custody-next">Receber artefato</button>
 <button type="button" class="kc-button" id="custody-reset">Reiniciar</button>
 <ol id="custody-log" aria-live="polite"></ol>
+<p>Leia também: <a href="/artigos/cadeia-de-custodia-digital.html">Cadeia de custódia digital</a>.</p>
 </section>
 </div>
 
