@@ -18,6 +18,11 @@
 }
 
 #fp-cookie-panel {
+  box-sizing: border-box;
+  max-height: calc(100vh - 1rem);
+  max-height: calc(100dvh - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: #102641;
   border: 1px solid #94733b;
   color: #fff;

@@ -204,7 +204,7 @@
 
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
-  stylesheet.href = "/assets/css/analytics.css";
+  stylesheet.href = "/assets/css/analytics.css?v=20261225-cls";
   document.head.append(stylesheet);
 
   const footer = document.querySelector("footer");
@@ -243,6 +243,13 @@
     opener = initial ? null : button;
     panel = document.createElement("section");
     panel.id = "fp-cookie-panel";
+    // Reserve no layout space even while the stylesheet is still loading.
+    panel.style.position = "fixed";
+    panel.style.inset = "auto 0 0";
+    panel.style.zIndex = "110";
+    panel.style.padding = "0";
+    panel.style.backgroundColor = "#102641";
+    panel.style.color = "#fff";
     panel.setAttribute("aria-labelledby", "fp-cookie-title");
     panel.innerHTML = `
       <div class="fp-cookie-panel-inner">
